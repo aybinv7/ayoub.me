@@ -30,6 +30,14 @@ const renderedItems = computed(() =>
       ],
 );
 
+const getSlideTransitionStyle = (slide: { index: number; item: GalleryItem }) =>
+  slide.index === activeIndex.value
+    ? {
+        viewTransitionName: `gallery-image-${slide.item.id}`,
+        viewTransitionClass: "gallery-image",
+      }
+    : undefined;
+
 const scrollToIndex = (index: number, behavior: ScrollBehavior = "smooth") => {
   const node = track.value;
   const target = node?.children.item(index);
@@ -157,9 +165,7 @@ onBeforeUnmount(() => {
             v-for="slide in renderedItems"
             :key="slide.item.id"
             class="gallery-carousel-slide"
-            :style="{
-              viewTransitionName: `gallery-image-${slide.item.id}`,
-            }"
+            :style="getSlideTransitionStyle(slide)"
           >
             <GalleryFrame
               :item="slide.item"

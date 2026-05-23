@@ -112,6 +112,16 @@ html[data-theme-transition="active"]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+::view-transition-group(.gallery-image) {
+  z-index: 3;
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-image-pair(.gallery-image) {
+  isolation: isolate;
+}
+
 html:active-view-transition-type(blog-forward)::view-transition-old(root),
 html:active-view-transition-type(project-forward)::view-transition-old(root) {
   animation: shared-root-forward-old 640ms cubic-bezier(0.16, 1, 0.3, 1) both;

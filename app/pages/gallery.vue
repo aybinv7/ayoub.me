@@ -51,6 +51,14 @@ const closeCarousel = () => {
   });
 };
 
+const getThumbnailTransitionStyle = (id: string) =>
+  selectedIndex.value === null
+    ? {
+        viewTransitionName: `gallery-image-${id}`,
+        viewTransitionClass: "gallery-image",
+      }
+    : undefined;
+
 useSeoMeta({
   title: "Gallery",
   description: "A personal image gallery by AIT AYOUB.",
@@ -71,13 +79,7 @@ useSeoMeta({
           <GalleryFrame
             :item="item"
             image-class="aspect-[4/5] max-h-[34rem] sm:aspect-[5/6] sm:max-h-[30rem]"
-            :style="
-              selectedIndex === null
-                ? {
-                    viewTransitionName: `gallery-image-${item.id}`,
-                  }
-                : undefined
-            "
+            :style="getThumbnailTransitionStyle(item.id)"
           />
         </button>
       </li>
