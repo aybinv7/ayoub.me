@@ -12,6 +12,7 @@ definePageMeta({
 });
 
 const selectedIndex = ref<number | null>(null);
+const transitionItemId = ref<string | null>(null);
 const isGalleryOpen = useState("gallery-open", () => false);
 
 watch(
@@ -26,7 +27,7 @@ onBeforeUnmount(() => {
   isGalleryOpen.value = false;
 });
 
-const runTransition = (update: () => void) => {
+const runTransition = (type: "gallery-open" | "gallery-close", update: () => void) => {
   if (
     !import.meta.client ||
     !document.startViewTransition ||
@@ -36,23 +37,31 @@ const runTransition = (update: () => void) => {
     return;
   }
 
-  document.startViewTransition(update);
+  document.startViewTransition({
+    update,
+    types: [type],
+  });
 };
 
 const openCarousel = (index: number) => {
-  runTransition(() => {
+  transitionItemId.value = galleryItems[index].id;
+
+  runTransition("gallery-open", () => {
     selectedIndex.value = index;
   });
 };
 
 const closeCarousel = () => {
-  runTransition(() => {
+  transitionItemId.value =
+    selectedIndex.value === null ? null : galleryItems[selectedIndex.value].id;
+
+  runTransition("gallery-close", () => {
     selectedIndex.value = null;
   });
 };
 
 const getThumbnailTransitionStyle = (id: string) =>
-  selectedIndex.value === null
+  (transitionItemId.value === null && selectedIndex.value === null) || transitionItemId.value === id
     ? {
         viewTransitionName: `gallery-image-${id}`,
         viewTransitionClass: "gallery-image",
@@ -65,6 +74,14 @@ useSeoMeta({
   ogTitle: "AIT AYOUB gallery",
   ogDescription: "Personal images and visual notes by AIT AYOUB.",
 });
+
+if (import.meta.client) {
+  watch(selectedIndex, () => {
+    requestAnimationFrame(() => {
+      transitionItemId.value = null;
+    });
+  });
+}
 </script>
 
 <template>

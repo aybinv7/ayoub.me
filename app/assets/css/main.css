@@ -114,12 +114,36 @@ html[data-theme-transition="active"]::view-transition-new(root) {
 
 ::view-transition-group(.gallery-image) {
   z-index: 3;
-  animation-duration: 760ms;
+  animation-duration: 780ms;
+  animation-delay: 180ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::view-transition-image-pair(.gallery-image) {
   isolation: isolate;
+}
+
+html:active-view-transition-type(gallery-open)::view-transition-old(.gallery-image),
+html:active-view-transition-type(gallery-close)::view-transition-new(.gallery-image) {
+  display: none;
+}
+
+html:active-view-transition-type(gallery-open)::view-transition-new(.gallery-image),
+html:active-view-transition-type(gallery-close)::view-transition-old(.gallery-image) {
+  height: 100%;
+  animation: none;
+  overflow: clip;
+  object-fit: cover;
+}
+
+html:active-view-transition-type(gallery-open)::view-transition-old(root),
+html:active-view-transition-type(gallery-close)::view-transition-old(root) {
+  animation: gallery-root-old 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html:active-view-transition-type(gallery-open)::view-transition-new(root),
+html:active-view-transition-type(gallery-close)::view-transition-new(root) {
+  animation: gallery-root-new 320ms cubic-bezier(0.16, 1, 0.3, 1) 760ms both;
 }
 
 html:active-view-transition-type(blog-forward)::view-transition-old(root),
@@ -213,6 +237,20 @@ html:active-view-transition-type(project-back)::view-transition-new(root) {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes gallery-root-old {
+  to {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes gallery-root-new {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 
