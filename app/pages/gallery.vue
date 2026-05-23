@@ -61,7 +61,7 @@ const closeCarousel = () => {
 };
 
 const getThumbnailTransitionStyle = (id: string) =>
-  (transitionItemId.value === null && selectedIndex.value === null) || transitionItemId.value === id
+  selectedIndex.value === null && (transitionItemId.value === null || transitionItemId.value === id)
     ? {
         viewTransitionName: `gallery-image-${id}`,
         viewTransitionClass: "gallery-image",
@@ -96,7 +96,7 @@ if (import.meta.client) {
           <GalleryFrame
             :item="item"
             image-class="h-[24rem] sm:h-[25rem] lg:h-[22rem] xl:h-[24rem]"
-            :style="getThumbnailTransitionStyle(item.id)"
+            :image-style="getThumbnailTransitionStyle(item.id)"
           />
         </button>
       </li>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const progress = ref(0);
 const isVisible = ref(false);
+const isGalleryOpen = useState("gallery-open", () => false);
 
 let frame = 0;
 
@@ -41,6 +42,7 @@ onBeforeUnmount(() => {
   <div>
     <div class="fixed left-0 top-0 z-50 h-px w-full bg-transparent">
       <div
+        v-if="!isGalleryOpen"
         class="h-full origin-left bg-[rgb(var(--fg))]"
         :style="{ transform: `scaleX(${progress})` }"
       />
@@ -50,7 +52,9 @@ onBeforeUnmount(() => {
       type="button"
       class="focus-ring fixed bottom-5 right-4 z-40 inline-flex size-9 items-center justify-center border border-[rgb(var(--line))] bg-[rgb(var(--bg))]/95 text-[rgb(var(--fg))] backdrop-blur transition duration-300 hover:bg-[rgb(var(--soft))] sm:bottom-6 sm:right-8"
       :class="
-        isVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
+        isVisible && !isGalleryOpen
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-2 opacity-0'
       "
       aria-label="Return to top"
       @click="scrollToTop"

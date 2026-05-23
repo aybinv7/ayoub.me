@@ -165,13 +165,26 @@ onBeforeUnmount(() => {
             v-for="slide in renderedItems"
             :key="slide.item.id"
             class="gallery-carousel-slide"
-            :style="getSlideTransitionStyle(slide)"
           >
-            <GalleryFrame
-              :item="slide.item"
-              :show-meta="showMeta"
-              image-class="group mx-auto aspect-[4/5] h-[78dvh] max-h-[78dvh] w-full max-w-full sm:aspect-[16/10] sm:h-[82dvh] sm:max-h-[82dvh]"
-            />
+            <figure class="group relative flex h-full min-h-0 w-full items-center justify-center">
+              <img
+                :src="slide.item.src"
+                :alt="slide.item.title"
+                class="block max-h-[calc(100dvh-5.5rem)] max-w-full object-contain sm:max-h-[calc(100dvh-6rem)]"
+                :style="getSlideTransitionStyle(slide)"
+                loading="eager"
+                decoding="async"
+              >
+              <figcaption
+                v-if="showMeta"
+                class="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-3xl bg-gradient-to-t from-black/76 via-black/38 to-transparent px-4 pb-4 pt-16 text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100"
+              >
+                <h2 class="text-xl font-normal leading-tight">{{ slide.item.title }}</h2>
+                <p class="mt-1 max-w-xl text-sm leading-5 text-white/78">
+                  {{ slide.item.description }}
+                </p>
+              </figcaption>
+            </figure>
           </li>
         </ol>
       </div>

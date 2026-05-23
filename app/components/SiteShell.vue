@@ -52,6 +52,7 @@ const { isHidden: isHeaderHidden } = useMobileHeaderAutoHide();
 
     <footer
       class="relative z-10 mx-auto flex w-full max-w-5xl justify-between px-4 pb-14 text-sm text-[rgb(var(--muted))] sm:px-8 md:pb-10"
+      :class="isGalleryOpen ? 'hidden' : ''"
     >
       <span>{{ year }}</span>
     </footer>

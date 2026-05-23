@@ -5,10 +5,16 @@ const props = withDefaults(
   defineProps<{
     item: GalleryItem;
     imageClass?: string;
+    imageSizeClass?: string;
+    imageObjectClass?: string;
+    imageStyle?: Record<string, string>;
     showMeta?: boolean;
   }>(),
   {
     imageClass: "",
+    imageSizeClass: "h-full w-full",
+    imageObjectClass: "object-cover",
+    imageStyle: () => ({}),
     showMeta: true,
   },
 );
@@ -34,7 +40,8 @@ watch(
         v-if="canShowImage"
         :src="item.src"
         :alt="item.title"
-        class="h-full w-full object-cover"
+        :class="[imageSizeClass, imageObjectClass]"
+        :style="imageStyle"
         loading="lazy"
         decoding="async"
         @error="hasError = true"
