@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
+  readingProgress: true,
   viewTransition: {
     enabled: true,
     toTypes: (to, from) => (from.path.startsWith("/blog/") ? ["blog-back"] : ["blog-index"]),
