@@ -1,6 +1,6 @@
 export const profile = {
   name: "Ayoub Ait",
-  role: "Software engineer",
+  role: "Software engineer · Head of H&R at SIG",
   location: "Algeria",
   email: "aybinventor7@gmail.com",
   links: [
@@ -21,26 +21,26 @@ export const profile = {
     },
   ],
   now: [
-    "Working with SIG Service and building product systems around field operations, mobile workflows, and internal tools.",
-    "Building Capubridge, a Vue and Tauri desktop tool for debugging Android WebViews, storage, network traffic, replay flows, and device state.",
-    "Maintaining public Vue and Capacitor experiments around mobile-first templates, offline-ready app foundations, and developer workflow tooling.",
+    "Head of H&R at SIG, working close to field operations, internal tooling, and the systems around how teams actually use software.",
+    "Building Capubridge, a Vue and Tauri desktop tool for Android WebView debugging, storage inspection, network traffic, replay flows, and device state.",
+    "Keeping public work around Vue, Capacitor, mobile plugins, templates, and practical developer tooling.",
   ],
   years: [
     {
       year: "2026",
-      text: "Focused on sharper product systems, documentation, and tools that survive real use.",
+      text: "Leading H&R work at SIG while continuing Capubridge and Android/WebView tooling.",
     },
     {
       year: "2025",
-      text: "Worked across desktop, mobile, inspection flows, sync, and design systems.",
+      text: "Built deeper Vue, Tauri, Capacitor, and Kotlin work around desktop debugging and mobile capture tools.",
     },
     {
       year: "2024",
-      text: "Moved from feature delivery into architecture, reliability, and better product shape.",
+      text: "Shipped Vue and PHP product work across ecommerce, messaging, stock, admin, and backend projects.",
     },
     {
       year: "Earlier",
-      text: "Built the base: frontend, backend, native bridges, databases, and deployment habits.",
+      text: "Built the base through frontend, backend, databases, mobile experiments, and deployment work.",
     },
   ],
 };
