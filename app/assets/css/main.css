@@ -257,6 +257,81 @@ html:active-view-transition-type(project-back)::view-transition-new(root) {
   color: rgb(var(--muted));
 }
 
+.gallery-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-marker-group: after;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-carousel-slide {
+  display: grid;
+  flex: 0 0 100%;
+  place-items: center;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.gallery-carousel-control {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--line));
+  color: rgb(var(--fg));
+  background: rgb(var(--bg) / 0.86);
+  backdrop-filter: blur(10px);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.gallery-carousel-control:hover {
+  background: rgb(var(--soft));
+  transform: translateY(-1px);
+}
+
+.gallery-carousel-control:disabled {
+  opacity: 0.35;
+  transform: none;
+}
+
+@supports selector(::scroll-button(right)) {
+  .gallery-carousel-track::scroll-button(left),
+  .gallery-carousel-track::scroll-button(right) {
+    content: none;
+  }
+
+  .gallery-carousel-slide::scroll-marker {
+    width: 1.35rem;
+    height: 1px;
+    background: rgb(var(--line));
+    content: "";
+  }
+
+  .gallery-carousel-slide::scroll-marker:target-current {
+    background: rgb(var(--fg));
+  }
+
+  .gallery-carousel-track::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    padding-top: 1rem;
+  }
+}
+
 .markdown-body {
   padding-top: 1.75rem;
   color: rgb(var(--fg));

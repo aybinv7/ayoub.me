@@ -5,6 +5,7 @@ const isOpen = ref(false);
 const links = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blog" },
 ];
 
@@ -16,7 +17,8 @@ const isActive = (to: string) => {
   return (
     route.path === to ||
     (to === "/blog" && route.path.startsWith("/blog/")) ||
-    (to === "/projects" && route.path.startsWith("/projects/"))
+    (to === "/projects" && route.path.startsWith("/projects/")) ||
+    (to === "/gallery" && route.path.startsWith("/gallery"))
   );
 };
 
@@ -70,7 +72,7 @@ onBeforeUnmount(() => {
           class="fixed inset-0 z-20 grid place-items-center bg-[rgb(var(--bg))] px-6 text-[rgb(var(--fg))] sm:hidden"
         >
           <nav aria-label="Mobile navigation">
-            <ul class="flex flex-col items-center gap-8">
+            <ul class="flex flex-col items-center gap-7">
               <li v-for="link in links" :key="link.to">
                 <NuxtLink
                   :to="link.to"

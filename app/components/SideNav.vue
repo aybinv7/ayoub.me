@@ -4,6 +4,7 @@ const route = useRoute();
 const links = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blog" },
 ];
 
@@ -15,7 +16,8 @@ const isActive = (to: string) => {
   return (
     route.path === to ||
     (to === "/blog" && route.path.startsWith("/blog/")) ||
-    (to === "/projects" && route.path.startsWith("/projects/"))
+    (to === "/projects" && route.path.startsWith("/projects/")) ||
+    (to === "/gallery" && route.path.startsWith("/gallery"))
   );
 };
 </script>
@@ -23,7 +25,7 @@ const isActive = (to: string) => {
 <template>
   <nav
     aria-label="Main navigation"
-    class="flex min-w-[12rem] items-center justify-end gap-5 text-sm"
+    class="flex min-w-[16rem] items-center justify-end gap-5 text-sm"
   >
     <NuxtLink
       v-for="link in links"

@@ -3,6 +3,8 @@ const year = new Date().getFullYear();
 const route = useRoute();
 const showArt = computed(() => route.meta.art !== false);
 const showReadingProgress = computed(() => route.meta.readingProgress === true);
+const isFullWidth = computed(() => route.meta.fullWidth === true);
+const isGalleryOpen = useState("gallery-open", () => false);
 const { isHidden: isHeaderHidden } = useMobileHeaderAutoHide();
 </script>
 
@@ -15,7 +17,10 @@ const { isHidden: isHeaderHidden } = useMobileHeaderAutoHide();
 
     <header
       class="sticky top-0 z-30 mx-auto flex w-full max-w-5xl items-center justify-between gap-4 bg-transparent px-4 py-3 transition-transform duration-300 sm:gap-5 sm:border-b sm:border-[rgb(var(--line))] sm:px-8 sm:py-4 md:relative md:border-b-0 md:bg-transparent md:py-6 md:backdrop-blur-0"
-      :class="isHeaderHidden ? '-translate-y-full sm:translate-y-0' : 'translate-y-0'"
+      :class="[
+        isHeaderHidden ? '-translate-y-full sm:translate-y-0' : 'translate-y-0',
+        isGalleryOpen ? 'pointer-events-none -translate-y-full opacity-0' : 'opacity-100',
+      ]"
     >
       <NuxtLink
         to="/"
@@ -38,7 +43,10 @@ const { isHidden: isHeaderHidden } = useMobileHeaderAutoHide();
       </div>
     </header>
 
-    <main class="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10">
+    <main
+      class="relative z-10 mx-auto w-full px-4 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10"
+      :class="isFullWidth ? 'max-w-none' : 'max-w-5xl'"
+    >
       <slot />
     </main>
 
