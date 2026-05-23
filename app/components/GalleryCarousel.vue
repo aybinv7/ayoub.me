@@ -14,6 +14,7 @@ const track = ref<HTMLElement | null>(null);
 const activeIndex = ref(props.initialIndex);
 const showMeta = ref(true);
 const isTrackReady = ref(false);
+const activeItem = computed(() => props.items[activeIndex.value]);
 
 let frame = 0;
 
@@ -135,6 +136,16 @@ onBeforeUnmount(() => {
           {{ activeIndex + 1 }} / {{ items.length }}
         </p>
         <div class="flex items-center gap-4">
+          <a
+            v-if="activeItem?.sourceHref"
+            :href="activeItem.sourceHref"
+            target="_blank"
+            rel="noreferrer"
+            class="focus-ring inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[rgb(var(--muted))] transition-colors hover:text-[rgb(var(--fg))]"
+          >
+            <Icon name="lucide:external-link" class="size-3.5" />
+            500px
+          </a>
           <button
             type="button"
             class="focus-ring text-sm text-[rgb(var(--muted))] transition-colors hover:text-[rgb(var(--fg))]"
