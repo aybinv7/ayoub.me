@@ -69,7 +69,7 @@ useSeoMeta({
 
 <template>
   <section class="w-full px-1 sm:px-2">
-    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <li v-for="(item, index) in galleryItems" :key="item.id">
         <button
           type="button"
@@ -78,7 +78,7 @@ useSeoMeta({
         >
           <GalleryFrame
             :item="item"
-            image-class="aspect-[4/5] max-h-[34rem] sm:aspect-[5/6] sm:max-h-[30rem]"
+            image-class="h-[24rem] sm:h-[25rem] lg:h-[22rem] xl:h-[24rem]"
             :style="getThumbnailTransitionStyle(item.id)"
           />
         </button>
