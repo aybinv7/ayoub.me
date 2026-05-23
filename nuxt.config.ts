@@ -24,6 +24,10 @@ export default defineNuxtConfig({
           content: "AIT AYOUB",
         },
       ],
+      link: [
+        { rel: "icon", type: "image/png", href: "/logo/karam-icon.png" },
+        { rel: "apple-touch-icon", href: "/logo/karam.jpg" },
+      ],
     },
   },
 });
