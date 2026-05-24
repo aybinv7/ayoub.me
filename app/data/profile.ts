@@ -1,6 +1,6 @@
 export const profile = {
   name: "Ayoub Ait",
-  role: "Software engineer · Head of H&R at SIG",
+  role: "Software engineer · Head of R&D at SIG",
   location: "Algeria",
   email: "aybinventor7@gmail.com",
   links: [
@@ -21,7 +21,7 @@ export const profile = {
     },
   ],
   now: [
-    "Head of H&R at SIG, working close to field operations, internal tooling, and the systems around how teams actually use software.",
+    "Head of R&D at SIG, working close to field operations, internal tooling, and the systems around how teams actually use software.",
     "Building Capubridge, a Vue and Tauri desktop tool for Android WebView debugging, storage inspection, network traffic, replay flows, and device state.",
     "Keeping public work around Vue, Capacitor, mobile plugins, templates, and practical developer tooling.",
   ],
